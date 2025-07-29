@@ -1,5 +1,3 @@
-# Welcome to the PIMActivation Wiki
-
 This wiki provides comprehensive documentation for the PIMActivation PowerShell module.
 
 ## 📚 Documentation Overview
