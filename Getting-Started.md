@@ -6,7 +6,7 @@ Before installing PIMActivation, ensure you have:
 
 ### Required Software
 - **Windows 10/11** or **Windows Server 2016+**
-- **PowerShell 7+** ([Installation Guide](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows?view=powershell-7.5)
+- **PowerShell 7+** ([Installation Guide](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows?view=powershell-7.5))
 - **Internet connectivity** for module installation and API access
 
 ### Required Permissions
