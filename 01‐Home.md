@@ -1,19 +1,21 @@
+# Welcome to the PIMActivation Wiki
+
 This wiki provides comprehensive documentation for the PIMActivation PowerShell module.
 
 ## 📚 Documentation Overview
 
 ### For Users
-- **[Getting Started](Getting-Started)** - Installation and first-time setup
-- **[Features Guide](Features)** - Detailed feature documentation
-- **[Troubleshooting](Troubleshooting)** - Solutions to common problems
+- **[Getting Started](02-Getting-Started)** - Installation and first-time setup
+- **[Features Guide](03-Features)** - Detailed feature documentation
+- **[Troubleshooting](05-Troubleshooting)** - Solutions to common problems
 
 ### For Power Users
-- **[Advanced Usage](Advanced-Usage)** - Automation and integration scenarios
+- **[Advanced Usage](04-Advanced-Usage)** - Automation and integration scenarios
 - **[PowerShell Examples](PowerShell-Examples)** - Script samples and patterns
 
 ### For Contributors
-- **[Technical Reference](Technical-Reference)** - Architecture and internals
-- **[Contributing Guide](Contributing)** - How to contribute to the project
+- **[Technical Reference](06-Technical-Reference)** - Architecture and internals
+- **[Contributing Guide](07-Contributing)** - How to contribute to the project
 
 ## 🔗 Quick Links
 - [GitHub Repository](https://github.com/Noble-Effeciency13/PIMActivation)
