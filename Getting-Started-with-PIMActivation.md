@@ -1,5 +1,3 @@
-# Getting Started with PIMActivation
-
 This guide will help you install and configure the PIMActivation PowerShell module for the first time.
 
 ## 📋 Prerequisites
