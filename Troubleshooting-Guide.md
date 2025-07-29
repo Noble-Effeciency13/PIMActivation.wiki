@@ -1,5 +1,3 @@
-# Troubleshooting Guide
-
 Common issues and their solutions when using PIMActivation.
 
 ## 🔍 Diagnostic Commands
