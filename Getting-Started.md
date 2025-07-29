@@ -62,15 +62,15 @@ Start-PIMActivation
 
 The main window consists of three sections:
 
-1. **Eligible Roles** (Left Panel)
-   - Shows all roles you can activate
-   - Displays role name, scope, and policy requirements
-   - Use checkboxes to select multiple roles
-
-2. **Active Roles** (Right Panel)
+1. **Active Roles** (Topmost Panel)
    - Shows currently active roles
    - Displays expiration times
    - Allows deactivation of roles
+
+2. **Eligible Roles** (Bottom Panel)
+   - Shows all roles you can activate
+   - Displays role name, scope, and policy requirements
+   - Use checkboxes to select multiple roles
 
 3. **Control Panel** (Bottom)
    - Duration selector
