@@ -1,5 +1,3 @@
-# Features Guide
-
 Comprehensive overview of all PIMActivation features and capabilities.
 
 ## 🎯 Core Features
