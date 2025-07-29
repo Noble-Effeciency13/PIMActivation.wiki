@@ -2,7 +2,7 @@
 
 ### Getting Started
 - [🏠 Home](Home)
-- [⚡ Getting Started](Getting-Started)
+- [⚡ Getting Started with PIMActivation](Getting Started with PIMActivation)
 
 ### Documentation  
 - [✨ Features](Features)
