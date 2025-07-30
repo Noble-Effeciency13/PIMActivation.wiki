@@ -1,3 +1,5 @@
+# Getting Started with PIMActivation
+
 This guide will help you install and configure the PIMActivation PowerShell module for the first time.
 
 ## 📋 Prerequisites
@@ -6,7 +8,7 @@ Before installing PIMActivation, ensure you have:
 
 ### Required Software
 - **Windows 10/11** or **Windows Server 2016+**
-- **PowerShell 7+** ([Installation Guide](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows?view=powershell-7.5))
+- **PowerShell 7+** ([Download here](https://aka.ms/powershell))
 - **Internet connectivity** for module installation and API access
 
 ### Required Permissions
@@ -62,15 +64,15 @@ Start-PIMActivation
 
 The main window consists of three sections:
 
-1. **Active Roles** (Topmost Panel)
-   - Shows currently active roles
-   - Displays expiration times
-   - Allows deactivation of roles
-
-2. **Eligible Roles** (Bottom Panel)
+1. **Eligible Roles** (Left Panel)
    - Shows all roles you can activate
    - Displays role name, scope, and policy requirements
    - Use checkboxes to select multiple roles
+
+2. **Active Roles** (Right Panel)
+   - Shows currently active roles
+   - Displays expiration times
+   - Allows deactivation of roles
 
 3. **Control Panel** (Bottom)
    - Duration selector
