@@ -21,7 +21,7 @@ Get-Module -Name PIMActivation -ListAvailable
 
 # Check dependent modules
 Get-Module -Name Microsoft.Graph* -ListAvailable
-Get-Module -Name MSAL.PS -ListAvailable
+Get-Module -Name Az.Accounts -ListAvailable
 
 # Force reinstall if needed
 Install-Module -Name PIMActivation -Force -AllowClobber
@@ -53,19 +53,29 @@ Import-Module "C:\path\to\PIMActivation.psd1"
 - "Failed to authenticate" error
 - Browser doesn't open for authentication
 - MFA challenges not working
+- WAM authentication errors
 
 **Solutions:**
 
 1. **Clear authentication cache:**
 ```powershell
-# This will be done automatically on next launch
+# Disconnect from Microsoft Graph
+Disconnect-MgGraph
+
+# Restart the application
 Start-PIMActivation
-# Choose "Switch Account" if available
 ```
 
-2. **Check browser settings:**
+2. **Ensure PowerShell 7+ for WAM support:**
+```powershell
+# Check PowerShell version
+$PSVersionTable.PSVersion
+# Must be 7.0 or higher for WAM authentication
+```
+
+3. **Check browser settings:**
 - Ensure default browser is set
-- Try different browser
+- Try different browser  
 - Check popup blockers
 
 3. **Verify network connectivity:**
@@ -110,6 +120,7 @@ Start-PIMActivation -IncludeGroups
 **Symptoms:**
 - "Failed to obtain authentication context token"
 - Roles requiring authentication context fail to activate
+- WAM broker authentication failures
 
 **Solutions:**
 
@@ -118,14 +129,17 @@ Start-PIMActivation -IncludeGroups
 # Check PowerShell version
 $PSVersionTable.PSVersion
 
-# Must be 7.0 or higher
+# Must be 7.0 or higher for WAM support
 ```
 
-2. **Verify MSAL.PS installation:**
+2. **Verify Az.Accounts module:**
 ```powershell
-# Reinstall MSAL.PS
-Install-Module -Name MSAL.PS -Force -AllowClobber
-Import-Module MSAL.PS
+# Check Az.Accounts installation
+Get-Module -Name Az.Accounts -ListAvailable
+
+# Reinstall if needed
+Install-Module -Name Az.Accounts -Force -AllowClobber
+Import-Module Az.Accounts
 ```
 
 3. **Check Conditional Access policies:**
