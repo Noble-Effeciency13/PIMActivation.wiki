@@ -23,7 +23,7 @@ PIMActivation/
 
 #### Authentication Layer
 - **Connect-PIMServices**: Establishes Microsoft Graph connection
-- **Get-AuthenticationContextToken**: Handles authentication context challenges
+- **Get-AuthenticationContextToken**: Handles authentication context challenges using WAM
 - **Clear-AuthenticationCache**: Manages token cleanup
 
 #### Role Management
@@ -54,12 +54,13 @@ POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignmentSch
 ### Authentication Context Handling
 
 ```powershell
-# Token acquisition flow
+# WAM-based token acquisition flow
 1. Detect authentication context requirement
-2. Clear existing MSAL cache
-3. Acquire context-specific token
-4. Cache token for reuse
-5. Submit activation with context token
+2. Load MSAL.NET assemblies from Az.Accounts module  
+3. Use WAM broker for interactive authentication
+4. Acquire context-specific token with claims
+5. Cache token for reuse within session
+6. Submit activation with context token via REST API
 ```
 
 ## 💾 Data Structures
@@ -113,10 +114,12 @@ $env:APPDATA\PIMActivation\preferences.json
 
 ### Permission Model
 - Least privilege principle
+- Uses WAM (Windows Web Account Manager) for secure authentication
 - Only requested scopes:
   - `RoleAssignmentSchedule.ReadWrite.Directory`
   - `RoleEligibilitySchedule.Read.Directory`
   - `User.Read`
+  - `https://graph.microsoft.com/.default` (for authentication context scenarios)
 
 ## 🐛 Error Handling
 
