@@ -25,6 +25,6 @@ This wiki provides comprehensive documentation for the PIMActivation PowerShell 
 - [Discussions](https://github.com/Noble-Effeciency13/PIMActivation/discussions)
 
 ## 📖 About This Module
-PIMActivation simplifies Microsoft Entra ID Privileged Identity Management through an intuitive GUI, supporting bulk activations, authentication contexts, and policy compliance.
+PIMActivation simplifies Microsoft Entra ID Privileged Identity Management through an intuitive GUI, supporting bulk activations, authentication contexts, and policy compliance. Features Windows Web Account Manager (WAM) for reliable authentication.
 
-Last updated: July 2025 | Version 1.0.1
+Last updated: July 2025 | Version 1.1.0
