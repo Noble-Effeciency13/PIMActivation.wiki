@@ -17,13 +17,15 @@ Activate multiple roles simultaneously with a single justification.
 - Progress tracking for bulk operations
 
 ### Authentication Context Support
-Seamlessly handles Conditional Access policies requiring authentication contexts.
+Seamlessly handles Conditional Access policies requiring authentication contexts using Windows Web Account Manager (WAM).
 
 **Key capabilities:**
+- **WAM Integration**: Uses Windows Web Account Manager for reliable authentication
 - Automatic detection of authentication context requirements
 - Token caching to minimize re-authentication
 - Immediate activation after context validation
 - Support for multiple context levels (c1, c3, etc.)
+- Enhanced security through direct MSAL.NET integration
 
 **Example scenario:**
 ```powershell
@@ -108,9 +110,11 @@ Start-PIMActivation -Verbose
 ## 🔒 Security Features
 
 ### Token Management
+- **WAM Integration**: Windows Web Account Manager for secure token handling
 - **Secure token storage** in memory only
 - **Automatic token cleanup** on exit
-- **Token expiration handling**
+- **Token expiration handling** with automatic refresh
+- **Assembly loading** from Az.Accounts module for MSAL.NET support
 
 ### Audit Trail
 - **Justification tracking** for all activations
