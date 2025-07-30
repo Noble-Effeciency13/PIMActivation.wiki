@@ -115,6 +115,59 @@ Start-PIMActivation -IncludeEntraRoles
 Start-PIMActivation -IncludeGroups
 ```
 
+### Microsoft.Graph Module Compatibility Issues
+
+**Symptoms:**
+- `Connect-MgGraph: Method not found: 'System.Threading.Tasks.Task`1<Azure.Identity.AuthenticationRecord> Azure.Identity.InteractiveBrowserCredential.AuthenticateAsync(Azure.Core.TokenRequestContext, System.Threading.CancellationToken)'.`
+- Authentication failures after updating modules
+- Graph connection errors
+
+**Root Cause:**
+Previously there were compatibility issues between Microsoft.Graph modules and Az.Accounts, but these have been resolved in the latest versions. The current recommended combination is Microsoft.Graph 2.29.1 + Az.Accounts 5.1.0.
+
+**Solutions:**
+
+1. **Update to latest compatible versions (Recommended):**
+```powershell
+# Remove existing modules
+Get-Module -Name Microsoft.Graph* -ListAvailable | Uninstall-Module -Force -AllVersions
+Get-Module -Name Azure.Identity -ListAvailable | Uninstall-Module -Force -AllVersions
+
+# Install latest compatible versions
+Install-Module Microsoft.Graph.Authentication -RequiredVersion 2.29.1 -Force -AllowClobber
+Install-Module Microsoft.Graph.Users -RequiredVersion 2.29.1 -Force -AllowClobber
+Install-Module Microsoft.Graph.Identity.DirectoryManagement -RequiredVersion 2.29.1 -Force -AllowClobber
+Install-Module Microsoft.Graph.Identity.Governance -RequiredVersion 2.29.1 -Force -AllowClobber
+Install-Module Az.Accounts -RequiredVersion 5.1.0 -Force -AllowClobber
+```
+
+2. **Clear module cache and restart:**
+```powershell
+# Clear PowerShell module cache
+Remove-Item -Path "$env:LOCALAPPDATA\Microsoft\Windows\PowerShell\PowerShellGet\*" -Recurse -Force -ErrorAction SilentlyContinue
+
+# Clear NuGet cache
+dotnet nuget locals all --clear
+
+# Restart PowerShell session
+```
+
+3. **Verify installation:**
+```powershell
+# Check installed versions
+Get-Module -Name Microsoft.Graph* -ListAvailable | Select-Object Name, Version
+Get-Module -Name Az.Accounts -ListAvailable | Select-Object Name, Version
+
+# Test connection
+Connect-MgGraph -Scopes "User.Read"
+Get-MgContext
+```
+
+**Prevention:**
+- Keep modules updated to the latest versions for best compatibility
+- Pin module versions in your scripts using `#Requires` statements if you need consistency
+- Test module updates in a separate environment first
+
 ### Authentication Context Issues
 
 **Symptoms:**
