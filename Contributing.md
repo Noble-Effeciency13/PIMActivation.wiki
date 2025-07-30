@@ -32,6 +32,7 @@ git checkout -b feature/your-feature-name
 Install-Module -Name Pester -Scope CurrentUser -Force
 Install-Module -Name PSScriptAnalyzer -Scope CurrentUser -Force
 Install-Module -Name platyPS -Scope CurrentUser -Force
+Install-Module -Name Az.Accounts -Scope CurrentUser -Force
 
 # Import module for development
 Import-Module .\PIMActivation.psd1 -Force
