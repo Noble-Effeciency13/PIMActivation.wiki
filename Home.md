@@ -11,7 +11,6 @@ This wiki provides comprehensive documentation for the PIMActivation PowerShell 
 
 ### For Power Users
 - **[Advanced Usage](Advanced-Usage)** - Automation and integration scenarios
-- **[PowerShell Examples](PowerShell-Examples)** - Script samples and patterns
 
 ### For Contributors
 - **[Technical Reference](Technical-Reference)** - Architecture and internals
